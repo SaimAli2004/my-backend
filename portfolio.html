@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - CODXCURE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top scrolled">
+        <div class="container">
+            <a class="navbar-brand" href="index.html"><img src="assets/images/logo.jpg" alt="CODXCURE" style="height: 45px;"></a>
+            <button class="navbar-toggler navbar-dark" type="button" data-bs-toggle="collapse" data-bs-toggle="target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="portfolio.html">Portfolio</a></li>
+                                        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                                    </ul>
+                <a href="contact.html" class="btn btn-primary ms-lg-3">Get Started</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="section-padding" style="background: linear-gradient(135deg, var(--primary-black) 0%, var(--primary-dark-brown) 100%); padding-top: 150px; text-align: center;">
+        <div class="container">
+            <h1 class="hero-title" data-aos="fade-up">Our <span>Portfolio</span></h1>
+            <p class="lead text-white-50" data-aos="fade-up" data-aos-delay="100">Explore some of our best work and success stories.</p>
+        </div>
+    </section>
+
+<!-- Portfolio Grid -->
+<section class="section-padding">
+    <div class="container">
+        <!-- Filter Tabs -->
+        <div class="filter-tabs">
+            <button class="filter-btn active" data-filter="all">All Projects</button>
+            <button class="filter-btn" data-filter="ecommerce">E-Commerce</button>
+            <button class="filter-btn" data-filter="webapp">Web Apps</button>
+            <button class="filter-btn" data-filter="corporate">Corporate</button>
+            <button class="filter-btn" data-filter="fintech">Fintech</button>
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-lg-4 col-md-6  portfolio-item" data-aos="fade-up" data-category="ecommerce">
+                <div class="premium-card portfolio-card p-0">
+                    <div class="portfolio-img">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=800" alt="Aura Shop Platform">
+                        <div class="portfolio-img-overlay">
+                            <a href="#" class="btn btn-primary btn-sm"><i class="fa-solid fa-arrow-up-right-from-square me-2"></i>View Project</a>
+                        </div>
+                    </div>
+                    <div class="portfolio-content p-4">
+                        <span class="portfolio-category">E-Commerce</span>
+                        <h4 class="mb-2">Aura Shop Platform</h4>
+                        <p class="small text-white-50 mb-3"><i class="fa-solid fa-code text-danger me-2"></i>Next.js, Node.js, PostgreSQL</p>
+                        <div class="d-flex gap-2">
+                            <span class="badge" style="background:rgba(178,34,34,0.15); border:1px solid rgba(178,34,34,0.3); color:#ff6b6b; padding:6px 12px;">Next.js</span>
+                            <span class="badge" style="background:rgba(178,34,34,0.15); border:1px solid rgba(178,34,34,0.3); color:#ff6b6b; padding:6px 12px;">Node.js</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6   portfolio-item" data-aos="fade-up" data-aos-delay="100" data-category="webapp">
+                <div class="premium-card portfolio-card p-0">
+                    <div class="portfolio-img">
+                        <img src="https://images.unsplash.com/photo-1555774698-0b77e0d5fac6?auto=format&fit=crop&q=80&w=800" alt="DataViz Analytics">
+                        <div class="portfolio-img-overlay">
+                            <a href="#" class="btn btn-primary btn-sm"><i class="fa-solid fa-arrow-up-right-from-square me-2"></i>View Project</a>
+                        </div>
+                    </div>
+                    <div class="portfolio-content p-4">
+                        <span class="portfolio-category">Web Application</span>
+                        <h4 class="mb-2">DataViz Analytics</h4>
+                        <p class="small text-white-50 mb-3"><i class="fa-solid fa-code text-danger me-2"></i>Vue.js, Python, MongoDB</p>
+                        <div class="d-flex gap-2">
+                            <span class="badge" style="background:rgba(178,34,34,0.15); border:1px solid rgba(178,34,34,0.3); color:#ff6b6b; padding:6px 12px;">Vue.js</span>
+                            <span class="badge" style="background:rgba(178,34,34,0.15); border:1px solid rgba(178,34,34,0.3); color:#ff6b6b; padding:6px 12px;">Python</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6   portfolio-item" data-aos="fade-up" data-aos-delay="200" data-category="corporate">
+                <div class="premium-card portfolio-card p-0">
+                    <div class="portfolio-img">
+                        <img src="https://images.unsplash.com/photo-1522542550221-31fd19575a2d?auto=format&fit=crop&q=80&w=800" alt="Nexus Creative">
+                        <div class="portfolio-img-overlay">
+                            <a href="#" class="btn btn-primary btn-sm"><i class="fa-solid fa-arrow-up-right-from-square me-2"></i>View Project</a>
+                        </div>
+                    </div>
+                    <div class="portfolio-content p-4">
+                        <span class="portfolio-category">Corporate Website</span>
+                        <h4 class="mb-2">Nexus Creative</h4>
+                        <p class="small text-white-50 mb-3"><i class="fa-solid fa-code text-danger me-2"></i>HTML5, CSS3, JavaScript</p>
+                        <div class="d-flex gap-2">
+                            <span class="badge" style="background:rgba(178,34,34,0.15); border:1px solid rgba(178,34,34,0.3); color:#ff6b6b; padding:6px 12px;">HTML5</span>
+                            <span class="badge" style="background:rgba(178,34,34,0.15); border:1px solid rgba(178,34,34,0.3); color:#ff6b6b; padding:6px 12px;">JS</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6  portfolio-item" data-aos="fade-up" data-category="fintech">
+                <div class="premium-card portfolio-card p-0">
+                    <div class="portfolio-img">
+                        <img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&q=80&w=800" alt="SecurePay Portal">
+                        <div class="portfolio-img-overlay">
+                            <a href="#" class="btn btn-primary btn-sm"><i class="fa-solid fa-arrow-up-right-from-square me-2"></i>View Project</a>
+                        </div>
+                    </div>
+                    <div class="portfolio-content p-4">
+                        <span class="portfolio-category">Fintech</span>
+                        <h4 class="mb-2">SecurePay Portal</h4>
+                        <p class="small text-white-50 mb-3"><i class="fa-solid fa-code text-danger me-2"></i>React, Spring Boot, MySQL</p>
+                        <div class="d-flex gap-2">
+                            <span class="badge" style="background:rgba(178,34,34,0.15); border:1px solid rgba(178,34,34,0.3); color:#ff6b6b; padding:6px 12px;">React</span>
+                            <span class="badge" style="background:rgba(178,34,34,0.15); border:1px solid rgba(178,34,34,0.3); color:#ff6b6b; padding:6px 12px;">Spring Boot</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6   portfolio-item" data-aos="fade-up" data-aos-delay="100" data-category="webapp">
+                <div class="premium-card portfolio-card p-0">
+                    <div class="portfolio-img">
+                        <img src="https://images.unsplash.com/photo-1481481600673-c6be9c53e617?auto=format&fit=crop&q=80&w=800" alt="UrbanHomes Listing">
+                        <div class="portfolio-img-overlay">
+                            <a href="#" class="btn btn-primary btn-sm"><i class="fa-solid fa-arrow-up-right-from-square me-2"></i>View Project</a>
+                        </div>
+                    </div>
+                    <div class="portfolio-content p-4">
+                        <span class="portfolio-category">Real Estate</span>
+                        <h4 class="mb-2">UrbanHomes Listing</h4>
+                        <p class="small text-white-50 mb-3"><i class="fa-solid fa-code text-danger me-2"></i>Laravel, Vue.js, Tailwind</p>
+                        <div class="d-flex gap-2">
+                            <span class="badge" style="background:rgba(178,34,34,0.15); border:1px solid rgba(178,34,34,0.3); color:#ff6b6b; padding:6px 12px;">Laravel</span>
+                            <span class="badge" style="background:rgba(178,34,34,0.15); border:1px solid rgba(178,34,34,0.3); color:#ff6b6b; padding:6px 12px;">Vue.js</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6   portfolio-item" data-aos="fade-up" data-aos-delay="200" data-category="webapp">
+                <div class="premium-card portfolio-card p-0">
+                    <div class="portfolio-img">
+                        <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&q=80&w=800" alt="CRM Pro Admin">
+                        <div class="portfolio-img-overlay">
+                            <a href="#" class="btn btn-primary btn-sm"><i class="fa-solid fa-arrow-up-right-from-square me-2"></i>View Project</a>
+                        </div>
+                    </div>
+                    <div class="portfolio-content p-4">
+                        <span class="portfolio-category">Admin Dashboard</span>
+                        <h4 class="mb-2">CRM Pro Admin</h4>
+                        <p class="small text-white-50 mb-3"><i class="fa-solid fa-code text-danger me-2"></i>Angular, Node.js, Firebase</p>
+                        <div class="d-flex gap-2">
+                            <span class="badge" style="background:rgba(178,34,34,0.15); border:1px solid rgba(178,34,34,0.3); color:#ff6b6b; padding:6px 12px;">Angular</span>
+                            <span class="badge" style="background:rgba(178,34,34,0.15); border:1px solid rgba(178,34,34,0.3); color:#ff6b6b; padding:6px 12px;">Firebase</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <a href="index.html" class="footer-logo"><img src="assets/images/logo.jpg" alt="CODXCURE" style="height: 50px;"></a>
+                    <p class="footer-text">A premium software house delivering modern, responsive, and scalable web solutions globally.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5 class="footer-heading">Quick Links</h5>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="portfolio.html">Portfolio</a></li>
+                                            </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5 class="footer-heading">Services</h5>
+                    <ul class="footer-links">
+                        <li><a href="services.html">Web Development</a></li>
+                        <li><a href="services.html">E-Commerce</a></li>
+                        <li><a href="services.html">UI/UX Design</a></li>
+                        <li><a href="services.html">Admin Dashboards</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 mb-4">
+                    <h5 class="footer-heading">Contact Info</h5>
+                    <ul class="footer-links">
+                        <li><i class="fa-solid fa-location-dot me-2 text-danger"></i> 123 Tech Park, Innovation City</li>
+                        <li><i class="fa-solid fa-phone me-2 text-danger"></i> +1 234 567 8900</li>
+                        <li><i class="fa-solid fa-envelope me-2 text-danger"></i> hello@codxcure.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 <img src="assets/images/logo.jpg" alt="CODXCURE" style="height: 1em; vertical-align: middle;">. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>AOS.init({duration: 800, once: true});</script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

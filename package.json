@@ -1,0 +1,19 @@
+{
+  "name": "codxcure",
+  "version": "1.0.0",
+  "description": "CODXCURE MERN Stack Website",
+  "private": true,
+  "scripts": {
+    "extract-pages": "node scripts/extract-pages.js",
+    "install-all": "npm install --prefix server && npm install --prefix client",
+    "dev": "concurrently \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
+    "build": "npm run extract-pages && npm run build --prefix client",
+    "start": "npm run build && cross-env NODE_ENV=production npm start --prefix server",
+    "server": "npm run dev --prefix server",
+    "client": "npm run dev --prefix client"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0",
+    "cross-env": "^7.0.3"
+  }
+}

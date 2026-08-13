@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - CODXCURE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .tab-pane { display: none; }
+        .tab-pane.active { display: block; animation: fadeIn 0.5s; }
+        .chart-container { position: relative; height: 300px; width: 100%; }
+    </style>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+</head>
+<body>
+
+    <div class="admin-layout">
+        
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <div class="admin-sidebar-header">
+                <a href="index.html" class="text-white text-decoration-none">
+                    <h3 class="mb-0" style="font-weight: 800;"><img src="assets/images/logo.jpg" alt="CODXCURE" style="height: 30px;"></h3>
+                </a>
+                <p class="text-white-50 small mb-0 mt-1">Admin Panel</p>
+            </div>
+            
+            <div class="admin-nav">
+                <a href="#" class="admin-nav-link active" data-target="dashboard">
+                    <i class="fa-solid fa-gauge"></i> Dashboard
+                </a>
+                <a href="#" class="admin-nav-link" data-target="projects">
+                    <i class="fa-solid fa-list-check"></i> Projects
+                </a>
+                <a href="#" class="admin-nav-link" data-target="portfolio">
+                    <i class="fa-solid fa-briefcase"></i> Portfolio
+                </a>
+                <a href="#" class="admin-nav-link" data-target="careers">
+                    <i class="fa-solid fa-users"></i> Careers
+                </a>
+                <a href="#" class="admin-nav-link" data-target="messages">
+                    <i class="fa-solid fa-envelope"></i> Messages
+                </a>
+                <a href="#" class="admin-nav-link" data-target="analytics">
+                    <i class="fa-solid fa-chart-line"></i> Analytics
+                </a>
+                <a href="#" class="admin-nav-link" data-target="settings">
+                    <i class="fa-solid fa-gear"></i> Settings
+                </a>
+            </div>
+            
+            <div class="mt-auto p-3">
+                <a href="index.html" class="btn btn-outline-danger w-100"><i class="fa-solid fa-arrow-right-from-bracket me-2"></i> Logout</a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            
+            <!-- Topbar (Mobile trigger & User Profile) -->
+            <div class="d-flex justify-content-between align-items-center mb-4 pb-3 border-bottom border-secondary">
+                <button class="btn btn-dark d-lg-none" id="sidebarToggle"><i class="fa-solid fa-bars"></i></button>
+                <h4 class="mb-0 d-none d-lg-block" id="pageTitle">Dashboard Home</h4>
+                <div class="d-flex align-items-center">
+                    <div class="position-relative me-4 cursor-pointer">
+                        <i class="fa-regular fa-bell fs-5 text-white"></i>
+                        <span class="position-absolute top-0 start-100 translate-middle p-1 bg-danger border border-light rounded-circle"></span>
+                    </div>
+                    <div class="d-flex align-items-center">
+                        <img src="https://ui-avatars.com/api/?name=Admin+User&background=B22222&color=fff" alt="Admin" class="rounded-circle me-2" width="40">
+                        <span class="text-white fw-medium">Admin User</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dashboard Content Areas -->
+
+            <!-- 1. Dashboard Home -->
+            <div id="dashboard" class="tab-pane active">
+                <div class="row g-4 mb-4">
+                    <div class="col-xl-3 col-md-6">
+                        <div class="premium-card p-3">
+                            <div class="d-flex justify-content-between">
+                                <div>
+                                    <p class="text-white-50 mb-1">Total Projects</p>
+                                    <h3 class="mb-0">124</h3>
+                                </div>
+                                <div class="text-primary fs-3"><i class="fa-solid fa-folder-open"></i></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-3 col-md-6">
+                        <div class="premium-card p-3">
+                            <div class="d-flex justify-content-between">
+                                <div>
+                                    <p class="text-white-50 mb-1">Completed</p>
+                                    <h3 class="mb-0 text-success">98</h3>
+                                </div>
+                                <div class="text-success fs-3"><i class="fa-solid fa-check-circle"></i></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-3 col-md-6">
+                        <div class="premium-card p-3">
+                            <div class="d-flex justify-content-between">
+                                <div>
+                                    <p class="text-white-50 mb-1">Running</p>
+                                    <h3 class="mb-0 text-warning">18</h3>
+                                </div>
+                                <div class="text-warning fs-3"><i class="fa-solid fa-spinner"></i></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-3 col-md-6">
+                        <div class="premium-card p-3">
+                            <div class="d-flex justify-content-between">
+                                <div>
+                                    <p class="text-white-50 mb-1">Revenue</p>
+                                    <h3 class="mb-0 text-info">$245K</h3>
+                                </div>
+                                <div class="text-info fs-3"><i class="fa-solid fa-dollar-sign"></i></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-4">
+                    <!-- Revenue Chart (Area) -->
+                    <div class="col-lg-8">
+                        <div class="premium-card p-4">
+                            <h5 class="mb-4">Revenue Overview</h5>
+                            <div class="chart-container">
+                                <canvas id="revenueChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Notifications -->
+                    <div class="col-lg-4">
+                        <div class="premium-card p-4 h-100">
+                            <h5 class="mb-4">Recent Activities</h5>
+                            <div class="timeline" style="padding: 0; max-width: 100%;">
+                                <div class="d-flex mb-3">
+                                    <div class="text-success me-3"><i class="fa-solid fa-circle-check"></i></div>
+                                    <div>
+                                        <p class="mb-0 text-white">Project Added</p>
+                                        <small class="text-white-50">Aura E-Commerce completed</small>
+                                    </div>
+                                </div>
+                                <div class="d-flex mb-3">
+                                    <div class="text-warning me-3"><i class="fa-solid fa-pen"></i></div>
+                                    <div>
+                                        <p class="mb-0 text-white">Project Updated</p>
+                                        <small class="text-white-50">Nexus status changed to running</small>
+                                    </div>
+                                </div>
+                                <div class="d-flex mb-3">
+                                    <div class="text-info me-3"><i class="fa-solid fa-envelope"></i></div>
+                                    <div>
+                                        <p class="mb-0 text-white">Client Contacted</p>
+                                        <small class="text-white-50">New lead from John Doe</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. Projects Management -->
+            <div id="projects" class="tab-pane">
+                <div class="premium-card p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h5 class="mb-0">Project Management</h5>
+                        <button class="btn btn-primary btn-sm"><i class="fa-solid fa-plus me-2"></i>New Project</button>
+                    </div>
+                    <div class="table-responsive admin-table-wrapper">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Project Name</th>
+                                    <th>Client</th>
+                                    <th>Technology</th>
+                                    <th>Cost</th>
+                                    <th>Status</th>
+                                    <th>Completion Date</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="text-white">Aura Shop</td>
+                                    <td>Acme Corp</td>
+                                    <td>Next.js, Node</td>
+                                    <td>$8,500</td>
+                                    <td><span class="badge badge-success">Completed</span></td>
+                                    <td>2026-07-15</td>
+                                    <td>
+                                        <button class="btn btn-sm btn-outline-info me-1"><i class="fa-solid fa-eye"></i></button>
+                                        <button class="btn btn-sm btn-outline-warning me-1"><i class="fa-solid fa-pen"></i></button>
+                                        <button class="btn btn-sm btn-outline-danger"><i class="fa-solid fa-trash"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="text-white">DataViz</td>
+                                    <td>TechSolutions</td>
+                                    <td>Vue.js, Python</td>
+                                    <td>$12,000</td>
+                                    <td><span class="badge badge-warning">Running</span></td>
+                                    <td>2026-08-20</td>
+                                    <td>
+                                        <button class="btn btn-sm btn-outline-info me-1"><i class="fa-solid fa-eye"></i></button>
+                                        <button class="btn btn-sm btn-outline-warning me-1"><i class="fa-solid fa-pen"></i></button>
+                                        <button class="btn btn-sm btn-outline-danger"><i class="fa-solid fa-trash"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="text-white">UrbanHomes</td>
+                                    <td>RealEstate LLC</td>
+                                    <td>Laravel</td>
+                                    <td>$5,000</td>
+                                    <td><span class="badge badge-info">Pending</span></td>
+                                    <td>2026-09-01</td>
+                                    <td>
+                                        <button class="btn btn-sm btn-outline-info me-1"><i class="fa-solid fa-eye"></i></button>
+                                        <button class="btn btn-sm btn-outline-warning me-1"><i class="fa-solid fa-pen"></i></button>
+                                        <button class="btn btn-sm btn-outline-danger"><i class="fa-solid fa-trash"></i></button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6. Analytics Section -->
+            <div id="analytics" class="tab-pane">
+                <div class="row g-4 mb-4">
+                    <div class="col-lg-6">
+                        <div class="premium-card p-4">
+                            <h5 class="mb-4">Monthly Projects (Bar Chart)</h5>
+                            <div class="chart-container">
+                                <canvas id="monthlyProjectsChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="premium-card p-4">
+                            <h5 class="mb-4">Technology Usage (Pie Chart)</h5>
+                            <div class="chart-container">
+                                <canvas id="techUsageChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row g-4">
+                    <div class="col-lg-12">
+                        <div class="premium-card p-4">
+                            <h5 class="mb-4">Top Clients Revenue (Line Chart)</h5>
+                            <div class="chart-container">
+                                <canvas id="topClientsChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 7. Settings Page -->
+            <div id="settings" class="tab-pane">
+                <div class="premium-card p-4">
+                    <h5 class="mb-4">Platform Settings</h5>
+                    
+                    <div class="row">
+                        <div class="col-md-3 border-end border-secondary pe-4">
+                            <div class="nav flex-column nav-pills" id="v-pills-tab" role="tablist" aria-orientation="vertical">
+                                <button class="nav-link text-start active mb-2" data-bs-toggle="pill" data-bs-target="#v-pills-general">General</button>
+                                <button class="nav-link text-start mb-2" data-bs-toggle="pill" data-bs-target="#v-pills-profile">Profile</button>
+                                <button class="nav-link text-start mb-2" data-bs-toggle="pill" data-bs-target="#v-pills-security">Security</button>
+                                <button class="nav-link text-start" data-bs-toggle="pill" data-bs-target="#v-pills-notifications">Notifications</button>
+                            </div>
+                        </div>
+                        <div class="col-md-9 ps-4">
+                            <div class="tab-content" id="v-pills-tabContent">
+                                <!-- General Settings -->
+                                <div class="tab-pane fade show active" id="v-pills-general">
+                                    <h6 class="text-white mb-4">Company Details</h6>
+                                    <form>
+                                        <div class="mb-3">
+                                            <label class="form-label">Company Name</label>
+                                            <input type="text" class="form-control" value="CODXCURE">
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">Logo Upload</label>
+                                            <input type="file" class="form-control">
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">Default Theme</label>
+                                            <select class="form-select">
+                                                <option>Dark Mode (Default)</option>
+                                                <option>Light Mode</option>
+                                            </select>
+                                        </div>
+                                        <button class="btn btn-primary mt-3">Save Changes</button>
+                                    </form>
+                                </div>
+                                <!-- Profile -->
+                                <div class="tab-pane fade" id="v-pills-profile">
+                                    <h6 class="text-white mb-4">Admin Profile</h6>
+                                    <form>
+                                        <div class="row g-3">
+                                            <div class="col-md-6">
+                                                <label class="form-label">First Name</label>
+                                                <input type="text" class="form-control" value="Admin">
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label class="form-label">Last Name</label>
+                                                <input type="text" class="form-control" value="User">
+                                            </div>
+                                            <div class="col-12">
+                                                <label class="form-label">Email</label>
+                                                <input type="email" class="form-control" value="admin@codxcure.com">
+                                            </div>
+                                            <div class="col-12">
+                                                <button class="btn btn-primary mt-3">Update Profile</button>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div>
+                                <!-- Security -->
+                                <div class="tab-pane fade" id="v-pills-security">
+                                    <h6 class="text-white mb-4">Change Password</h6>
+                                    <form>
+                                        <div class="mb-3">
+                                            <label class="form-label">Current Password</label>
+                                            <input type="password" class="form-control">
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">New Password</label>
+                                            <input type="password" class="form-control">
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">Confirm New Password</label>
+                                            <input type="password" class="form-control">
+                                        </div>
+                                        <button class="btn btn-primary mt-3">Update Password</button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Placeholders for other tabs -->
+            <div id="portfolio" class="tab-pane">
+                <div class="premium-card p-4 text-center">
+                    <h5 class="text-white-50">Portfolio Management coming soon...</h5>
+                </div>
+            </div>
+            <div id="careers" class="tab-pane">
+                <div class="premium-card p-4 text-center">
+                    <h5 class="text-white-50">Careers Management coming soon...</h5>
+                </div>
+            </div>
+            <div id="messages" class="tab-pane">
+                <div class="premium-card p-4 text-center">
+                    <h5 class="text-white-50">Messages coming soon...</h5>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Sidebar Navigation Logic
+        document.querySelectorAll('.admin-nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                // Remove active class from all links
+                document.querySelectorAll('.admin-nav-link').forEach(l => l.classList.remove('active'));
+                // Add active class to clicked
+                this.classList.add('active');
+                
+                // Hide all panes
+                document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+                
+                // Show target pane
+                const targetId = this.getAttribute('data-target');
+                document.getElementById(targetId).classList.add('active');
+
+                // Update Title
+                document.getElementById('pageTitle').innerText = this.innerText.trim();
+            });
+        });
+
+        // Common Chart Defaults
+        Chart.defaults.color = '#e0e0e0';
+        Chart.defaults.borderColor = 'rgba(255, 255, 255, 0.1)';
+
+        // Area Chart (Revenue)
+        const ctxRevenue = document.getElementById('revenueChart').getContext('2d');
+        new Chart(ctxRevenue, {
+            type: 'line',
+            data: {
+                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                datasets: [{
+                    label: 'Revenue ($)',
+                    data: [15000, 22000, 18000, 28000, 25000, 35000],
+                    backgroundColor: 'rgba(178, 34, 34, 0.2)',
+                    borderColor: '#B22222',
+                    borderWidth: 2,
+                    fill: true,
+                    tension: 0.4
+                }]
+            },
+            options: { responsive: true, maintainAspectRatio: false }
+        });
+
+        // Bar Chart (Monthly Projects)
+        const ctxProjects = document.getElementById('monthlyProjectsChart').getContext('2d');
+        new Chart(ctxProjects, {
+            type: 'bar',
+            data: {
+                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                datasets: [{
+                    label: 'Completed Projects',
+                    data: [5, 8, 6, 12, 10, 15],
+                    backgroundColor: '#B22222',
+                    borderRadius: 4
+                }]
+            },
+            options: { responsive: true, maintainAspectRatio: false }
+        });
+
+        // Pie Chart (Tech Usage)
+        const ctxTech = document.getElementById('techUsageChart').getContext('2d');
+        new Chart(ctxTech, {
+            type: 'doughnut',
+            data: {
+                labels: ['React', 'Node.js', 'Laravel', 'Vue.js', 'Other'],
+                datasets: [{
+                    data: [35, 25, 20, 10, 10],
+                    backgroundColor: ['#61DAFB', '#339933', '#FF2D20', '#4FC08D', '#8B0000'],
+                    borderWidth: 0
+                }]
+            },
+            options: { responsive: true, maintainAspectRatio: false, cutout: '70%' }
+        });
+
+        // Line Chart (Top Clients)
+        const ctxClients = document.getElementById('topClientsChart').getContext('2d');
+        new Chart(ctxClients, {
+            type: 'line',
+            data: {
+                labels: ['Q1', 'Q2', 'Q3', 'Q4'],
+                datasets: [
+                    {
+                        label: 'Acme Corp',
+                        data: [5000, 15000, 25000, 20000],
+                        borderColor: '#28a745',
+                        tension: 0.4
+                    },
+                    {
+                        label: 'TechSolutions',
+                        data: [10000, 12000, 18000, 30000],
+                        borderColor: '#17a2b8',
+                        tension: 0.4
+                    }
+                ]
+            },
+            options: { responsive: true, maintainAspectRatio: false }
+        });
+    </script>
+</body>
+</html>
